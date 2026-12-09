@@ -164,3 +164,10 @@ button[aria-pressed="true"] { border-color: var(--violet); color: var(--violet);
 .frame-strip{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 6px}.frame-strip button{display:grid;gap:3px;min-width:72px;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--surface);text-align:center}.frame-strip button:hover{border-color:var(--violet)}.frame-strip button span{font-weight:900;color:var(--violet)}.frame-strip button small{font-size:.62rem;color:var(--muted)}
 .studio-timeline p{margin:0;line-height:1.6}
 @media(max-width:600px){.studio-presets small{width:100%;margin:0}.studio-toolbar{max-height:none}.studio-toolbar button,.studio-upload{min-height:36px}.studio-timeline{padding:10px}.timeline-actions button{font-size:.66rem}}
+
+
+.memo-install-wrap{position:relative;margin:6px 8px 10px}
+.memo-install-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:39px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--violet) 38%,var(--border));border-radius:11px;background:linear-gradient(110deg,color-mix(in srgb,var(--violet) 14%,var(--surface)),var(--surface));color:var(--violet);font-weight:800;font-size:.76rem}
+.memo-install-help{position:relative;margin-top:7px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);font-size:.7rem;line-height:1.7}
+.memo-installed{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 8px 10px;color:#13866b;font-size:.72rem;font-weight:800}
+@media(max-width:899px){.memo-install-wrap,.memo-installed{grid-column:1/-1;margin:2px 3px}.memo-install-button{min-height:34px}.memo-install-help{max-width:100%}}
