@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {Download,Smartphone,MonitorDown} from 'lucide-react';
-import {useSettings} from '../../stores/settings';
+import {useSettings} from '../stores/settings';
 type PromptEvent=Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed';platform:string}>};
 export function InstallButton(){
  const lang=useSettings(s=>s.lang),ar=lang==='ar';
