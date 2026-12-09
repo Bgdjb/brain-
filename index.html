@@ -7,9 +7,27 @@
     <link rel="manifest" href="/brain-/manifest.json" />
     <link rel="icon" href="/brain-/icons/icon.svg" type="image/svg+xml" />
     <title>MEMO</title>
+    <style>
+      html,body{margin:0;min-height:100%;background:#0b1530;color:#f8fafc;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+      #root{min-height:100vh}
+      .memo-boot{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center}
+      .memo-boot-card{max-width:440px;padding:28px;border:1px solid #39466d;border-radius:22px;background:#172344}
+      .memo-boot-card h1{margin:0 0 12px;font-size:25px}
+      .memo-boot-card p{color:#cbd5e1;line-height:1.9;margin:8px 0}
+      .memo-boot-mark{font-size:42px;color:#9c8cff}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="memo-boot" role="status">
+        <section class="memo-boot-card">
+          <div class="memo-boot-mark">✦</div>
+          <h1>MEMO</h1>
+          <p>جاري تشغيل التطبيق…</p>
+          <p>لو الرسالة دي فضلت ظاهرة، حدّث الصفحة وتأكد من اتصال الإنترنت لأول تحميل.</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
