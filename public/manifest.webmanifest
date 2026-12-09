@@ -10,6 +10,40 @@
   "background_color": "#0b1530",
   "theme_color": "#0b1530",
   "icons": [
-    { "src": "/brain-/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
-  ]
+    {
+      "src": "/brain-/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Graphic Design",
+      "short_name": "Design",
+      "description": "Open the offline graphic design studio",
+      "url": "/brain-/#/creative",
+      "icons": [
+        {
+          "src": "/brain-/icons/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Photoshop Editor",
+      "short_name": "Photoshop",
+      "description": "Open the local photo editor",
+      "url": "/brain-/#/photoshop",
+      "icons": [
+        {
+          "src": "/brain-/icons/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "description": "MEMO — Arabic-first study, graphic design and photo editing workspace"
 }
