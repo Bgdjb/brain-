@@ -10,7 +10,7 @@ Arabic-first private teacher + personal-learning app. Local-first: data stays in
     npm run build      # typecheck + production build
     npm run preview    # test the PWA/offline shell after build
 
-## Structure
+## Creative Studio\n- Local vector canvas with pen, lines, shapes, text, image import, layers list, undo/redo, SVG/PNG export.\n- Core drawing and export run on-device without an AI service. AI sketch transformation is not connected yet.\n- Offline use requires one successful online load first so the service worker can cache the app shell and visited assets.\n\n## Structure
 - `src/database/schema.ts` Dexie schema (versioned; add migrations as new versions)
 - `src/utils/srs.ts` spaced repetition (simplified SM-2)
 - `src/features/*` one folder per feature
