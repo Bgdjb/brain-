@@ -6,19 +6,19 @@ import { useSettings } from '../../stores/settings';
 
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const prayers=[['Fajr','صلاة الفجر'],['Dhuhr','صلاة الظهر'],['Asr','صلاة العصر'],['Maghrib','صلاة المغرب'],['Isha','صلاة العشاء']] as const;
-const isDoneToday=(task:Task)=>task.repeatDaily?task.completedOn===today():task.completed;
+const isDoneToday=(task:Task)=>task.repeatDaily?((task.completionDates??[]).includes(today())||task.completedOn===today()):task.completed;
 
 export function TasksPage(){
  const lang=useSettings(s=>s.lang),ar=lang==='ar';
  const [title,setTitle]=useState(''),[details,setDetails]=useState(''),[dueDate,setDueDate]=useState(today()),[priority,setPriority]=useState<Task['priority']>('normal'),[repeatDaily,setRepeatDaily]=useState(false);
  const [filter,setFilter]=useState<'all'|'open'|'done'|'overdue'>('open'),[error,setError]=useState('');
  const tasks=useLiveQuery(()=>db.tasks.toArray(),[]);
- useEffect(()=>{let cancelled=false;(async()=>{const existing=await db.tasks.toArray();const keys=new Set(existing.map(t=>t.dailyKey).filter(Boolean));const missing=prayers.filter(([key])=>!keys.has('prayer:'+key));if(!cancelled&&missing.length){const now=Date.now();await db.tasks.bulkAdd(missing.map(([key,label])=>({title:label,details:ar?'متابعة يومية للصلاة':'Daily prayer check-in',dueDate:today(),priority:'high' as const,completed:false,repeatDaily:true,dailyKey:'prayer:'+key,createdAt:now,updatedAt:now})));}})();return()=>{cancelled=true}},[ar]);
+ useEffect(()=>{let cancelled=false;(async()=>{await db.transaction('rw',db.tasks,async()=>{const existing=await db.tasks.toArray();const keys=new Set(existing.map(t=>t.dailyKey).filter(Boolean));const missing=prayers.filter(([key])=>!keys.has('prayer:'+key));if(!cancelled&&missing.length){const now=Date.now();await db.tasks.bulkAdd(missing.map(([key,label])=>({title:label,details:ar?'متابعة يومية للصلاة':'Daily prayer check-in',dueDate:today(),priority:'high' as const,completed:false,repeatDaily:true,dailyKey:'prayer:'+key,createdAt:now,updatedAt:now})));}});})();return()=>{cancelled=true}},[ar]);
  const visible=useMemo(()=>(tasks??[]).filter(t=>{const done=isDoneToday(t);if(filter==='done')return done;if(filter==='open')return !done;if(filter==='overdue')return !t.repeatDaily&&!done&&t.dueDate<today();return true}).sort((a,b)=>Number(isDoneToday(a))-Number(isDoneToday(b))||a.dueDate.localeCompare(b.dueDate)),[tasks,filter]);
  const prayerTasks=(tasks??[]).filter(t=>t.dailyKey?.startsWith('prayer:'));
  const prayerDone=prayerTasks.filter(isDoneToday).length;
  const addTask=async(e:FormEvent)=>{e.preventDefault();if(title.trim().length<2){setError(ar?'اكتب عنوان المهمة (حرفين على الأقل).':'Enter a task title (at least 2 characters).');return;}const now=Date.now();await db.tasks.add({title:title.trim(),details:details.trim(),dueDate,priority,completed:false,repeatDaily,createdAt:now,updatedAt:now});setTitle('');setDetails('');setPriority('normal');setRepeatDaily(false);setError('');};
- const toggle=(t:Task)=>db.tasks.update(t.id!,t.repeatDaily?{completedOn:isDoneToday(t)?undefined:today(),updatedAt:Date.now()}:{completed:!t.completed,updatedAt:Date.now()});
+ const toggle=(t:Task)=>{if(!t.repeatDaily)return db.tasks.update(t.id!,{completed:!t.completed,updatedAt:Date.now()});const previous=Array.from(new Set([...(t.completionDates??[]),...(t.completedOn?[t.completedOn]:[])]));const next=isDoneToday(t)?previous.filter(date=>date!==today()):[...previous,today()];return db.tasks.update(t.id!,{completionDates:next,completedOn:undefined,updatedAt:Date.now()});};
  const remove=async(t:Task)=>{if(window.confirm(ar?'حذف المهمة؟':'Delete this task?'))await db.tasks.delete(t.id!);};
  const label=(en:string,arText:string)=>ar?arText:en;
  return <section className="stack">
