@@ -18,6 +18,7 @@ import { FinancePage } from '../features/finance/FinancePage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { ReportsPage } from '../features/reports/ReportsPage';
 import { CreativeStudio } from '../features/creative/CreativeStudio';
+import { PhotoshopPage } from '../features/creative/PhotoshopPage';
 
 export function App() {
  const { theme, lang } = useSettings();
@@ -32,6 +33,6 @@ export function App() {
   <Route path="cards" element={<FlashcardsPage/>}/><Route path="tasks" element={<TasksPage/>}/><Route path="planner" element={<PlannerPage/>}/>
   <Route path="focus" element={<FocusPage/>}/><Route path="analytics" element={<AnalyticsPage/>}/><Route path="groups" element={<GroupsPage/>}/>
   <Route path="exams" element={<ExamsPage/>}/><Route path="finance" element={<FinancePage/>}/><Route path="calendar" element={<CalendarPage/>}/>
-  <Route path="reports" element={<ReportsPage/>}/><Route path="creative" element={<CreativeStudio/>}/><Route path="settings" element={<SettingsPage/>}/><Route path="*" element={<Planned/>}/>
+  <Route path="reports" element={<ReportsPage/>}/><Route path="creative" element={<CreativeStudio/>}/><Route path="photoshop" element={<PhotoshopPage/>}/><Route path="settings" element={<SettingsPage/>}/><Route path="*" element={<Planned/>}/>
  </Route></Routes></HashRouter>;
 }
