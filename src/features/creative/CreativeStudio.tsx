@@ -9,13 +9,13 @@ export function CreativeStudio(){
  const [tool,setTool]=useState<Tool>('pen'),[layers,setLayers]=useState<Layer[]>(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]') as Layer[]}catch{return[]}});
  const [history,setHistory]=useState<Layer[][]>([]),[future,setFuture]=useState<Layer[][]>([]);
  const [color,setColor]=useState('#7c6cf0'),[fill,setFill]=useState('none'),[width,setWidth]=useState(5),[grid,setGrid]=useState(true),[playing,setPlaying]=useState(false),[selected,setSelected]=useState<string|null>(null),[aiPrompt,setAiPrompt]=useState('');
- const svgRef=useRef<SVGSVGElement>(null),start=useRef<{x:number;y:number}|null>(null),drawing=useRef(false);
+ const svgRef=useRef<SVGSVGElement>(null),start=useRef<{x:number;y:number}|null>(null),drawing=useRef(false),beforeDraw=useRef<Layer[]>([]);
  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(layers))}catch{}},[layers]);
  const save=(next:Layer[])=>{setHistory(h=>[...h.slice(-39),layers]);setFuture([]);setLayers(next)};
  const point=(e:React.PointerEvent<SVGSVGElement>)=>{const r=e.currentTarget.getBoundingClientRect();return{x:Math.max(0,Math.min(W,(e.clientX-r.left)*W/r.width)),y:Math.max(0,Math.min(H,(e.clientY-r.top)*H/r.height))}};
- const down=(e:React.PointerEvent<SVGSVGElement>)=>{if(tool==='select')return;e.currentTarget.setPointerCapture(e.pointerId);const p=point(e);start.current=p;drawing.current=true;const l:Layer={id:uid(),type:tool==='pen'?'path':tool==='line'?'line':tool==='rect'?'rect':tool==='circle'?'circle':'text',x:p.x,y:p.y,x2:p.x,y2:p.y,d:`M ${p.x} ${p.y}`,text:tool==='text'?(ar?'نص جديد':'New text'):undefined,fill:tool==='text'?color:fill,stroke:color,strokeWidth:width,visible:true};setLayers(v=>[...v,l]);setSelected(l.id)};
+ const down=(e:React.PointerEvent<SVGSVGElement>)=>{if(tool==='select')return;e.currentTarget.setPointerCapture(e.pointerId);const p=point(e);beforeDraw.current=layers;start.current=p;drawing.current=true;const l:Layer={id:uid(),type:tool==='pen'?'path':tool==='line'?'line':tool==='rect'?'rect':tool==='circle'?'circle':'text',x:p.x,y:p.y,x2:p.x,y2:p.y,d:`M ${p.x} ${p.y}`,text:tool==='text'?(ar?'نص جديد':'New text'):undefined,fill:tool==='text'?color:fill,stroke:color,strokeWidth:width,visible:true};setLayers(v=>[...v,l]);setSelected(l.id)};
  const move=(e:React.PointerEvent<SVGSVGElement>)=>{if(!drawing.current||!start.current||!selected)return;const p=point(e);setLayers(v=>v.map(l=>l.id!==selected?l:l.type==='path'?{...l,d:(l.d||'')+` L ${p.x} ${p.y}`}:{...l,x2:p.x,y2:p.y}))};
- const up=()=>{if(drawing.current){drawing.current=false;start.current=null;setHistory(h=>[...h.slice(-39),layers]);setFuture([])}};
+ const up=()=>{if(drawing.current){drawing.current=false;start.current=null;setHistory(h=>[...h.slice(-39),beforeDraw.current]);setFuture([])}};
  const undo=()=>{if(!history.length)return;setFuture(v=>[layers,...v]);setLayers(history[history.length-1]);setHistory(v=>v.slice(0,-1))};
  const redo=()=>{if(!future.length)return;setHistory(v=>[...v,layers]);setLayers(future[0]);setFuture(v=>v.slice(1))};
  const remove=()=>{if(selected)save(layers.filter(l=>l.id!==selected));setSelected(null)};
