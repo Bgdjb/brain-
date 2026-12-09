@@ -20,6 +20,7 @@ export interface ReviewRecord {
 export interface Task extends Base {
   title: string; details: string; dueDate: string;
   priority: 'low' | 'normal' | 'high'; completed: boolean;
+  repeatDaily?: boolean; completedOn?: string; dailyKey?: string;
 }
 export interface StudyPlan extends Base {
   title: string; subjectId: number | null; plannedDate: string;
