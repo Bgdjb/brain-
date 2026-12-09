@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Brain, CalendarDays, CheckCircle2, Clock3, Flame, GraduationCap, Layers3, Palette, Sparkles, Target, Timer, TrendingUp, Wallet, Zap } from 'lucide-react';
+import { BookOpen, CalendarDays, CheckCircle2, Clock3, GraduationCap, Layers3, Palette, Sparkles, Target, Timer, TrendingUp, Zap } from 'lucide-react';
 import { db } from '../../database/schema';
 import { useSettings } from '../../stores/settings';
 const quick=[{to:'/study',icon:BookOpen,ar:'موادي',en:'My subjects',tone:'blue'},{to:'/tasks',icon:CheckCircle2,ar:'المهام',en:'Tasks',tone:'mint'},{to:'/planner',icon:CalendarDays,ar:'خطة المذاكرة',en:'Study plan',tone:'amber'},{to:'/focus',icon:Timer,ar:'جلسة تركيز',en:'Focus session',tone:'violet'},{to:'/cards',icon:Layers3,ar:'مراجعة البطاقات',en:'Flashcards',tone:'pink'},{to:'/creative',icon:Palette,ar:'استوديو التصميم',en:'Creative studio',tone:'cyan'}];
