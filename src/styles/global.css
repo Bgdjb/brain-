@@ -137,3 +137,37 @@ button[aria-pressed="true"] { border-color: var(--violet); color: var(--violet);
  .language-switch{grid-column:1/-1;margin:0;min-height:36px;padding:3px 8px}
  .nav.menu-open{grid-template-rows:auto}
 }
+
+
+/* MEMO Creative Lab PRO */
+.studio-presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 13px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.studio-presets>b{font-size:.8rem;margin-inline-end:4px}.studio-presets small{margin-inline-start:auto;color:var(--muted);font-size:.7rem}
+.studio-presets .preset-chip{min-height:32px;padding:5px 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface);font-size:.75rem}
+.studio-presets .preset-chip:hover{border-color:var(--violet);color:var(--violet)}
+.studio-toolbar{position:relative;z-index:1}
+.studio-toolbar button,.studio-upload{white-space:nowrap}
+.studio-canvas{cursor:crosshair;user-select:none}
+.studio-canvas:has(.studio-selected){cursor:move}
+.studio-selected{filter:drop-shadow(0 0 4px #7c6cf0aa)}
+.layer-row{display:flex;align-items:center;gap:4px;min-height:37px;padding:3px 5px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.layer-row.selected{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 8%,var(--surface))}
+.layer-pick{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:30px;padding:3px 5px;border:0;background:transparent;text-align:start;color:var(--text)}
+.layer-pick span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem}
+.layer-eye{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;padding:0;border:0;background:transparent;color:var(--muted)}
+.layer-eye:hover{color:var(--violet)}
+.layer-properties{display:grid;gap:8px;padding:11px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:.76rem}
+.layer-properties label{display:grid;gap:5px;color:var(--muted)}
+.layer-properties input{width:100%;accent-color:var(--violet)}
+.studio-timeline{display:grid;gap:9px;margin-top:12px;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.timeline-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.timeline-heading b{display:flex;align-items:center;gap:7px;font-size:.83rem}.timeline-heading small,.studio-timeline p{font-size:.68rem;color:var(--muted)}
+.timeline-actions{display:flex;gap:7px;flex-wrap:wrap}.timeline-actions button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 9px;font-size:.72rem}
+.frame-strip{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 6px}.frame-strip button{display:grid;gap:3px;min-width:72px;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--surface);text-align:center}.frame-strip button:hover{border-color:var(--violet)}.frame-strip button span{font-weight:900;color:var(--violet)}.frame-strip button small{font-size:.62rem;color:var(--muted)}
+.studio-timeline p{margin:0;line-height:1.6}
+@media(max-width:600px){.studio-presets small{width:100%;margin:0}.studio-toolbar{max-height:none}.studio-toolbar button,.studio-upload{min-height:36px}.studio-timeline{padding:10px}.timeline-actions button{font-size:.66rem}}
+
+
+.memo-install-wrap{position:relative;margin:6px 8px 10px}
+.memo-install-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:39px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--violet) 38%,var(--border));border-radius:11px;background:linear-gradient(110deg,color-mix(in srgb,var(--violet) 14%,var(--surface)),var(--surface));color:var(--violet);font-weight:800;font-size:.76rem}
+.memo-install-help{position:relative;margin-top:7px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);font-size:.7rem;line-height:1.7}
+.memo-installed{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 8px 10px;color:#13866b;font-size:.72rem;font-weight:800}
+@media(max-width:899px){.memo-install-wrap,.memo-installed{grid-column:1/-1;margin:2px 3px}.memo-install-button{min-height:34px}.memo-install-help{max-width:100%}}

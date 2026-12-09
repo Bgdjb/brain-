@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { Home, Users, BookOpen, Layers, Settings, ListTodo, CalendarDays, Timer, BarChart3, UsersRound, GraduationCap, Wallet, CalendarRange, FileText, Palette, Languages, Menu, X } from 'lucide-react';
 import { useT, type Key } from '../utils/i18n';
 import { useSettings } from '../stores/settings';
+import { InstallButton } from './InstallButton';
 const items: { to:string; key:Key; icon:typeof Home }[] = [
  {to:'/',key:'home',icon:Home},{to:'/study',key:'study',icon:BookOpen},{to:'/tasks',key:'tasks',icon:ListTodo},
  {to:'/cards',key:'cards',icon:Layers},{to:'/planner',key:'planner',icon:CalendarDays},{to:'/focus',key:'focus',icon:Timer},
@@ -18,6 +19,6 @@ export function Layout(){
   <div className="nav-primary">{items.slice(0,5).map(item=>link(item))}</div>
   <div className="nav-extra">{items.slice(5).map(item=>link(item))}</div>
   <button className="nav-more" onClick={()=>setMenuOpen(v=>!v)} aria-expanded={menuOpen}>{menuOpen?<X size={19}/>:<Menu size={19}/>}<span>{menuOpen?'إغلاق القائمة':'كل القوائم'}</span></button>
-  <button className="language-switch" onClick={()=>setLang(lang==='ar'?'en':'ar')}><Languages size={18}/><span>{lang==='ar'?'English':'العربية'}</span></button>
+  <button className="language-switch" onClick={()=>setLang(lang==='ar'?'en':'ar')}><Languages size={18}/><span>{lang==='ar'?'English':'العربية'}</span></button><InstallButton/>
  </nav><main className="main"><Outlet/></main></div>;
 }
