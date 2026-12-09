@@ -10,6 +10,35 @@
   "background_color": "#0b1530",
   "theme_color": "#0b1530",
   "icons": [
-    { "src": "/brain-/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "/brain-/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Graphic Design",
+      "short_name": "Design",
+      "url": "/brain-/#/creative",
+      "icons": [
+        {
+          "src": "/brain-/icons/icon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "Photoshop Editor",
+      "short_name": "Photoshop",
+      "url": "/brain-/#/photoshop",
+      "icons": [
+        {
+          "src": "/brain-/icons/icon.svg",
+          "sizes": "any"
+        }
+      ]
+    }
   ]
 }
