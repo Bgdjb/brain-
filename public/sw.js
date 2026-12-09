@@ -1,6 +1,6 @@
 // MEMO offline shell v10: refresh stale app-shell caches without touching user data.
 const BASE = '/brain-';
-const CACHE = 'memo-shell-v10';
+const CACHE = 'memo-shell-v11';
 const SHELL = [`${BASE}/`, `${BASE}/index.html`, `${BASE}/manifest.json`, `${BASE}/manifest.webmanifest`, `${BASE}/icons/icon.svg`];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
