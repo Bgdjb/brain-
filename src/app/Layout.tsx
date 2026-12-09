@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Home, Users, BookOpen, Layers, Settings, ListTodo, CalendarDays, Timer, BarChart3, UsersRound, GraduationCap, Wallet, CalendarRange, FileText, Palette, Languages, Menu, X } from 'lucide-react';
+import { Home, Users, BookOpen, Layers, Settings, ListTodo, CalendarDays, Timer, BarChart3, UsersRound, GraduationCap, Wallet, CalendarRange, FileText, Palette, Languages, Menu, X, Image as ImageIcon } from 'lucide-react';
 import { useT, type Key } from '../utils/i18n';
 import { useSettings } from '../stores/settings';
 import { InstallButton } from './InstallButton';
@@ -9,7 +9,7 @@ const items: { to:string; key:Key; icon:typeof Home }[] = [
  {to:'/cards',key:'cards',icon:Layers},{to:'/planner',key:'planner',icon:CalendarDays},{to:'/focus',key:'focus',icon:Timer},
  {to:'/analytics',key:'analytics',icon:BarChart3},{to:'/teacher',key:'teacher',icon:Users},{to:'/groups',key:'groups',icon:UsersRound},
  {to:'/exams',key:'exams',icon:GraduationCap},{to:'/calendar',key:'calendar',icon:CalendarRange},{to:'/reports',key:'reports',icon:FileText},
- {to:'/finance',key:'finance',icon:Wallet},{to:'/creative',key:'creative',icon:Palette},{to:'/settings',key:'settings',icon:Settings},
+ {to:'/finance',key:'finance',icon:Wallet},{to:'/creative',key:'creative',icon:Palette},{to:'/photoshop',key:'photoshop',icon:ImageIcon},{to:'/settings',key:'settings',icon:Settings},
 ];
 export function Layout(){
  const t=useT();const {lang,setLang}=useSettings();const [menuOpen,setMenuOpen]=useState(false);
