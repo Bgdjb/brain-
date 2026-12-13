@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { useSettings } from '../stores/settings';
+import { syncAcademyWorkspace } from '../database/schema';
 import { Layout } from './Layout';
 import { Dashboard } from '../features/dashboard/Dashboard';
 import { StudentsPage } from '../features/students/StudentsPage';
@@ -22,6 +23,7 @@ import { PhotoshopPage } from '../features/creative/PhotoshopPage';
 
 export function App() {
  const { theme, lang } = useSettings();
+ useEffect(() => { void syncAcademyWorkspace(); }, []);
  useEffect(() => {
   const root=document.documentElement;root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
   const mq=window.matchMedia('(prefers-color-scheme: dark)');
