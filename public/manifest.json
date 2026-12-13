@@ -45,5 +45,23 @@
       ]
     }
   ],
-  "description": "MEMO — Arabic-first study, graphic design and photo editing workspace"
+  "description": "MEMO — Arabic-first study, graphic design and photo editing workspace",
+  "share_target": {
+    "action": "/brain-/share-target/",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "*/*"
+          ]
+        }
+      ]
+    }
+  }
 }
